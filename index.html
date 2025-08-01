@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Ticket</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 600px; margin: auto; border: 1px solid #ccc; padding: 10px; }
+  .banner { width: 100%; }
+  .blue-bar { background-color: #007BFF; color: white; padding: 5px; text-align: center; margin-top: 10px; font-weight: bold; }
+  .section { margin-top: 10px; }
+  label { font-weight: bold; display: block; margin-top: 5px; }
+  input, textarea { width: 100%; padding: 5px; margin-top: 2px; box-sizing: border-box; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  table, th, td { border: 1px solid #ccc; }
+  th, td { padding: 5px; text-align: left; }
+  .buttons { margin-top: 15px; text-align: center; }
+  button { margin: 5px; padding: 8px 12px; font-size: 14px; }
+</style>
+</head>
+<body>
+<img class="banner" src="data:image/jpeg;base64,PUT_REAL_BASE64_BANNER_HERE" alt="Banner" />
+
+<div class="blue-bar">INFORMACIÓN DE COMPRA / PURCHASING INFORMATION</div>
+
+<div class="section">
+  <label>Tour / Excursión</label><input type="text" value="South Tour">
+  <label>Full Name / Nombre Completo</label><input type="text" value="Filip">
+  <label>Country</label><input type="text" value="Cro">
+  <label>Phone / Teléfono</label><input type="text" value="989401064">
+  <label>Hotel</label><input type="text" value="Private">
+  <label>Room / Habitación</label><input type="text" value="00">
+  <label>Pick up Point</label><input type="text" value="Biosfera Plaza Bus Stop">
+  <label>E-Mail</label><input type="email" value="filip.vucenik@gmail.com">
+  <label>Time / Hora</label><input type="text" value="09:15">
+</div>
+
+<div class="section">
+  <table>
+    <tr><th>PAX</th><th>X</th><th>PRICE</th></tr>
+    <tr><td>Adults: <input type="number" value="2"></td><td>X</td><td><input type="text" value="53€"></td></tr>
+    <tr><td>Childs: <input type="number" value="0"></td><td>X</td><td><input type="text" value="0€"></td></tr>
+    <tr><td>Baby: <input type="number" value="0"></td><td>X</td><td><input type="text" value="0€"></td></tr>
+    <tr><td>Pensioner: <input type="number" value="0"></td><td>X</td><td><input type="text" value="0€"></td></tr>
+  </table>
+  <label>SUBTOTAL</label><input type="text" value="106€">
+  <label>Total</label><input type="text" value="106€">
+  <label>Deposit / Depósito</label><input type="text" value="27€">
+  <label>Amount Pending / Total Pendiente</label><input type="text" value="79€">
+</div>
+
+<div class="section">
+  <label>Terms & Conditions</label>
+  <textarea rows="6">Se reserva el derecho de anular las excursiones y modificar itinerarios si las circunstancias lo requieren... We reserve the right to cancel excursions and change itineraries should circumstances require...</textarea>
+</div>
+
+<div class="buttons">
+  <button onclick="saveData()">💾 Save</button>
+  <button onclick="downloadPDF()">⬇ Download PDF</button>
+  <button onclick="shareTicket()">📤 Share</button>
+</div>
+
+<script src="https://unpkg.com/html2pdf.js"></script>
+<script>
+function saveData() {
+  document.querySelectorAll('input, textarea').forEach(el => {
+    localStorage.setItem(el.previousElementSibling?.innerText || el.name, el.value);
+  });
+  alert('Ticket saved locally!');
+}
+function loadData() {
+  document.querySelectorAll('input, textarea').forEach(el => {
+    let val = localStorage.getItem(el.previousElementSibling?.innerText || el.name);
+    if (val) el.value = val;
+  });
+}
+function downloadPDF() {
+  html2pdf().from(document.body).save('ticket.pdf');
+}
+async function shareTicket() {
+  try {
+    await navigator.share({ title: 'My E-Ticket', text: 'See my ticket', url: window.location.href });
+  } catch(e) { alert('Sharing failed or not supported'); }
+}
+window.onload = loadData;
+</script>
+
+</body>
+</html>
